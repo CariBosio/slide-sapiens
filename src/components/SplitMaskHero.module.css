@@ -1,0 +1,150 @@
+.wrapper {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  background-color: #0f172a;
+  font-family: 'Poppins', system-ui, sans-serif;
+}
+
+/* Capa 1: Imagen de fondo que arranca full-screen y se acomoda a la derecha */
+.imageStage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.imageStage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  will-change: transform;
+
+}
+
+/* Capa 2: Panel izquierdo blanco con la palabra vertical CALADA (transparente) */
+.leftPanel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 54%;
+  height: 100%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  padding-left: clamp(2rem, 7vw, 6.5rem);
+  padding-right: clamp(5.5rem, 11vw, 10rem);
+  will-change: transform;
+}
+
+/* .knockoutBackdrop {
+  position: absolute;
+  inset: 0;
+  background-color: #ffffff;
+  pointer-events: none;
+
+  1. Capa de texto vertical monumental + 2. Capa sólida completa
+  -webkit-mask-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='1000' viewBox='0 0 240 1000'><text x='135' y='500' fill='black' font-family='Poppins, Arial Black, sans-serif' font-weight='900' font-size='265' letter-spacing='6' text-anchor='middle' dominant-baseline='central' transform='rotate(-90 135 500)'>BRASIL</text></svg>"),
+    linear-gradient(#000 0 0);
+  -webkit-mask-position: right -0.67rem center, 0 0;
+  -webkit-mask-size: auto 98%, 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-composite: xor;
+
+  Sintaxis estándar moderna
+  mask-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='1000' viewBox='0 0 240 1000'><text x='135' y='500' fill='black' font-family='Poppins, Arial Black, sans-serif' font-weight='900' font-size='265' letter-spacing='6' text-anchor='middle' dominant-baseline='central' transform='rotate(-90 135 500)'>BRASIL</text></svg>"),
+    linear-gradient(#000 0 0);
+  mask-position: right -0.67rem center, 0 0;
+  mask-size: auto 98%, 100% 100%;
+  mask-repeat: no-repeat;
+  mask-composite: exclude;
+} */
+
+/* SVG de fondo blanco con el texto recortado (knockout real) */
+.panelMaskSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Contenido editorial dentro del panel izquierdo */
+.editorialContent {
+  position: relative;
+  z-index: 3;
+  max-width: 420px;
+  color: #0f172a;
+}
+
+.badge {
+  display: inline-block;
+  background-color: #134e5e;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  padding: 0.32rem 0.75rem;
+  border-radius: 4px;
+  margin-bottom: 1.1rem;
+}
+
+.heading {
+  font-size: clamp(1.75rem, 3.1vw, 2.85rem);
+  font-weight: 900;
+  line-height: 1.05;
+  color: #111827;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.15rem;
+}
+
+.description {
+  font-size: clamp(0.88rem, 1.05vw, 1rem);
+  line-height: 1.65;
+  color: #475569;
+  font-weight: 400;
+}
+
+/* Botón discreto para probar la transición Morph ida y vuelta */
+.toggleBtn {
+  position: absolute;
+  bottom: 1.75rem;
+  right: 1.75rem;
+  z-index: 10;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.toggleBtn:hover {
+  background: rgba(15, 23, 42, 0.92);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 900px) {
+  .leftPanel {
+    width: 100%;
+    height: 58%;
+    top: auto;
+    bottom: 0;
+    padding: 2rem;
+  }
+}
